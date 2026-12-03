@@ -1,7 +1,8 @@
-# .gitignore
 venv/
 __pycache__/
 *.pyc
-.idea/
+*.pyo
+.env
 instance/
 *.db
+.DS_Store
