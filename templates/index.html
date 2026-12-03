@@ -4,12 +4,22 @@
     <meta charset="UTF-8">
     <title>CRM AI Tasks</title>
     <style>
-        body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; }
-        h1 { color: #2c3e50; }
+        body { font-family: Arial; text-align: center; margin-top: 50px; }
+        .user-info { background: #ecf0f1; padding: 15px; border-radius: 8px; display: inline-block; margin: 20px 0; }
+        a { color: #2980b9; text-decoration: none; }
     </style>
 </head>
 <body>
-    <h1>Сервер CRM успешно запущен!</h1>
-    <p>Фундамент проекта готов. Следующий шаг - подключение БД.</p>
+    <h1>🚀 CRM AI Tasks</h1>
+
+    {% if current_user.is_authenticated %}
+        <div class="user-info">
+            <p>👤 <b>{{ current_user.username }}</b> ({{ current_user.role }})</p>
+            <a href="{{ url_for('auth.logout') }}">Выйти</a>
+        </div>
+    {% else %}
+        <p><a href="{{ url_for('auth.login') }}">Войти</a> |
+           <a href="{{ url_for('auth.register') }}">Регистрация</a></p>
+    {% endif %}
 </body>
 </html>
