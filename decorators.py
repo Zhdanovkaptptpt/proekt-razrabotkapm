@@ -3,7 +3,6 @@ from flask import flash, redirect, url_for
 from flask_login import current_user
 
 def role_required(role):
-    """Декоратор: доступ только для указанной роли"""
     def decorator(f):
         @wraps(f)
         def decorated_function(*args, **kwargs):

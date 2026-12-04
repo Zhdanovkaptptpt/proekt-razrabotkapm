@@ -10,7 +10,6 @@ app.config['SECRET_KEY'] = 'super_secret_key_change_me'
 
 db.init_app(app)
 
-# Flask-Login
 login_manager = LoginManager()
 login_manager.init_app(app)
 login_manager.login_view = 'auth.login'
@@ -19,11 +18,9 @@ login_manager.login_view = 'auth.login'
 def load_user(user_id):
     return User.query.get(int(user_id))
 
-# Регистрируем Blueprint'ы
 app.register_blueprint(auth)
 app.register_blueprint(api)
 
-# Обработка ошибок — возвращаем JSON вместо HTML
 @app.errorhandler(404)
 def not_found(e):
     return jsonify({'error': 'Ресурс не найден'}), 404
