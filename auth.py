@@ -10,19 +10,15 @@ def register():
         username = request.form['username']
         password = request.form['password']
         role = request.form.get('role', 'Worker')
-
         if User.query.filter_by(username=username).first():
             flash('Пользователь уже существует', 'danger')
             return redirect(url_for('auth.register'))
-
         user = User(username=username, role=role)
-        user.set_password(password)  # хэшируем пароль!
+        user.set_password(password)
         db.session.add(user)
         db.session.commit()
-
         flash('Регистрация успешна! Войдите в систему', 'success')
         return redirect(url_for('auth.login'))
-
     return render_template('register.html')
 
 @auth.route('/login', methods=['GET', 'POST'])
@@ -31,14 +27,12 @@ def login():
         username = request.form['username']
         password = request.form['password']
         user = User.query.filter_by(username=username).first()
-
         if user and user.check_password(password):
-            login_user(user)  # создаем сессию
+            login_user(user)
             flash(f'Добро пожаловать, {user.username}!', 'success')
             return redirect(url_for('index'))
         else:
             flash('Неверный логин или пароль', 'danger')
-
     return render_template('login.html')
 
 @auth.route('/logout')

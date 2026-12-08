@@ -1,26 +1,27 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <title>Регистрация</title>
-    <style>
-        body { font-family: Arial; max-width: 400px; margin: 50px auto; }
-        input, select { width: 100%; padding: 8px; margin: 5px 0; box-sizing: border-box; }
-        button { padding: 10px 20px; background: #27ae60; color: white; border: none; cursor: pointer; }
-    </style>
-</head>
-<body>
-    <h2>Регистрация</h2>
-    <form method="POST">
-        <input type="text" name="username" placeholder="Логин" required>
-        <input type="password" name="password" placeholder="Пароль" required>
-        <select name="role">
-            <option value="Worker">Исполнитель</option>
-            <option value="Manager">Менеджер</option>
-            <option value="Admin">Администратор</option>
-        </select>
-        <button type="submit">Зарегистрироваться</button>
-    </form>
-    <p>Уже есть аккаунт? <a href="{{ url_for('auth.login') }}">Войти</a></p>
-</body>
-</html>
+{% extends "base.html" %}
+{% block title %}Регистрация — CRM{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card">
+        <h1>Регистрация</h1>
+        <form method="POST" action="{{ url_for('auth.register') }}" class="auth-form">
+            <label>Логин
+                <input type="text" name="username" required>
+            </label>
+            <label>Пароль
+                <input type="password" name="password" required>
+            </label>
+            <label>Роль
+                <select name="role">
+                    <option value="Worker">Исполнитель</option>
+                    <option value="Manager">Менеджер</option>
+                    <option value="Admin">Администратор</option>
+                </select>
+            </label>
+            <button type="submit" class="btn btn-primary">Зарегистрироваться</button>
+        </form>
+        <p class="auth-link">Уже есть аккаунт? <a href="{{ url_for('auth.login') }}">Войти</a></p>
+    </div>
+</div>
+{% endblock %}

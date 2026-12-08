@@ -1,0 +1,395 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f4f6f9;
+    color: #333;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+a {
+    text-decoration: none;
+    color: #3498db;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.header {
+    background: #2c3e50;
+    color: white;
+    padding: 12px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.header .logo {
+    color: white;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.header .logo:hover {
+    text-decoration: none;
+}
+
+.header-nav {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.header-nav a {
+    color: #ecf0f1;
+    font-size: 0.95rem;
+}
+
+.header-nav a:hover {
+    color: #f39c12;
+    text-decoration: none;
+}
+
+.user-info {
+    color: #bdc3c7;
+    font-size: 0.9rem;
+}
+
+.btn-logout {
+    background: #e74c3c;
+    padding: 6px 12px;
+    border-radius: 4px;
+    color: white !important;
+}
+
+.btn-logout:hover {
+    background: #c0392b;
+    text-decoration: none;
+}
+
+.main {
+    flex: 1;
+    padding: 24px;
+    max-width: 1280px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.page-title {
+    margin-bottom: 20px;
+    color: #2c3e50;
+}
+
+.flash-messages {
+    margin-bottom: 16px;
+}
+
+.flash {
+    padding: 10px 14px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+}
+
+.flash-success { background: #d4edda; color: #155724; }
+.flash-danger  { background: #f8d7da; color: #721c24; }
+.flash-warning { background: #fff3cd; color: #856404; }
+.flash-info    { background: #d1ecf1; color: #0c5460; }
+
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 70vh;
+}
+
+.auth-card {
+    background: white;
+    padding: 32px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 380px;
+}
+
+.auth-card h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #2c3e50;
+}
+
+.auth-form label {
+    display: block;
+    margin-bottom: 14px;
+    font-size: 0.9rem;
+    color: #555;
+}
+
+.auth-form input,
+.auth-form select {
+    display: block;
+    width: 100%;
+    padding: 8px 10px;
+    margin-top: 4px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+.auth-form input:focus,
+.auth-form select:focus {
+    outline: none;
+    border-color: #3498db;
+}
+
+.btn {
+    display: inline-block;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: background 0.2s;
+}
+
+.btn-primary {
+    background: #3498db;
+    color: white;
+    width: 100%;
+    text-align: center;
+}
+
+.btn-primary:hover {
+    background: #2980b9;
+    text-decoration: none;
+}
+
+.btn-secondary {
+    background: #95a5a6;
+    color: white;
+    width: 100%;
+    text-align: center;
+}
+
+.btn-secondary:hover {
+    background: #7f8c8d;
+    text-decoration: none;
+}
+
+.btn-small {
+    padding: 4px 10px;
+    font-size: 0.85rem;
+    background: #3498db;
+    color: white;
+    margin-right: 4px;
+}
+
+.btn-danger {
+    background: #e74c3c;
+}
+
+.auth-link {
+    text-align: center;
+    margin-top: 16px;
+    font-size: 0.9rem;
+}
+
+.welcome {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.welcome h1 {
+    color: #2c3e50;
+    margin-bottom: 12px;
+}
+
+.welcome p {
+    color: #7f8c8d;
+    margin-bottom: 30px;
+}
+
+.welcome-buttons {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.welcome-buttons .btn {
+    width: auto;
+    min-width: 160px;
+}
+
+.kanban {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.kanban-column {
+    background: #eef2f7;
+    border-radius: 8px;
+    padding: 12px;
+    min-height: 400px;
+}
+
+.column-header {
+    padding: 10px 12px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+}
+
+.header-todo     { background: #95a5a6; }
+.header-progress { background: #f39c12; }
+.header-done     { background: #27ae60; }
+
+.column-header h2 {
+    font-size: 1rem;
+}
+
+.count {
+    background: rgba(255,255,255,0.3);
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+}
+
+.column-body {
+    min-height: 300px;
+    padding: 4px;
+}
+
+.task-card {
+    background: white;
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    cursor: grab;
+    transition: opacity 0.2s, transform 0.15s;
+    border-left: 4px solid #3498db;
+}
+
+.task-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+}
+
+.task-card.dragging {
+    opacity: 0.4;
+    cursor: grabbing;
+}
+
+.task-card h3 {
+    font-size: 0.95rem;
+    margin-bottom: 6px;
+    color: #2c3e50;
+}
+
+.task-meta {
+    font-size: 0.8rem;
+    color: #7f8c8d;
+}
+
+.column-body.drag-over {
+    background: rgba(52, 152, 219, 0.15);
+    border-radius: 6px;
+}
+
+.admin-section {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+
+.admin-section h2 {
+    margin-bottom: 14px;
+    color: #2c3e50;
+    font-size: 1.1rem;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.admin-table th,
+.admin-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+}
+
+.admin-table th {
+    background: #f8f9fa;
+    color: #555;
+    font-weight: 600;
+}
+
+.admin-table tr:hover {
+    background: #fafbfc;
+}
+
+.badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    color: white;
+}
+
+.badge-admin   { background: #e74c3c; }
+.badge-manager { background: #f39c12; }
+.badge-worker  { background: #3498db; }
+
+.footer {
+    text-align: center;
+    padding: 14px;
+    color: #7f8c8d;
+    font-size: 0.85rem;
+    border-top: 1px solid #e0e0e0;
+    background: white;
+}
+
+@media (max-width: 768px) {
+    .kanban {
+        grid-template-columns: 1fr;
+    }
+
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .header-nav {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .admin-table {
+        font-size: 0.8rem;
+    }
+
+    .admin-table th,
+    .admin-table td {
+        padding: 6px 4px;
+    }
+}

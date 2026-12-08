@@ -1,8 +1,9 @@
-from flask import Flask, render_template, jsonify
-from flask_login import LoginManager
-from models import db, User
+from flask import Flask, render_template, jsonify, redirect, url_for
+from flask_login import LoginManager, login_required, current_user
+from models import db, User, Task, Project
 from auth import auth
 from api import api
+from decorators import role_required
 
 app = Flask(__name__)
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///crm.db'
@@ -36,6 +37,21 @@ def method_not_allowed(e):
 @app.route('/')
 def index():
     return render_template('index.html')
+
+@app.route('/dashboard')
+@login_required
+def dashboard():
+    tasks = Task.query.all()
+    return render_template('dashboard.html', tasks=tasks)
+
+@app.route('/admin')
+@login_required
+@role_required('Admin')
+def admin():
+    users = User.query.all()
+    projects = Project.query.all()
+    tasks = Task.query.all()
+    return render_template('admin.html', users=users, projects=projects, tasks=tasks)
 
 with app.app_context():
     db.create_all()

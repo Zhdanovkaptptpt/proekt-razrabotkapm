@@ -5,34 +5,26 @@ from decorators import role_required
 
 api = Blueprint('api', __name__, url_prefix='/api')
 
-
 @api.route('/tasks', methods=['GET'])
 @login_required
 def get_tasks():
     query = Task.query
-
     if current_user.role == 'Worker':
         query = query.filter_by(worker_id=current_user.id)
-
     status = request.args.get('status')
     if status:
         query = query.filter_by(status=status)
-
     project_id = request.args.get('project_id')
     if project_id:
         try:
             query = query.filter_by(project_id=int(project_id))
         except ValueError:
             return jsonify({'error': 'Неверный project_id'}), 400
-
     page = request.args.get('page', 1, type=int)
     per_page = request.args.get('per_page', 10, type=int)
-
     if per_page > 50:
         per_page = 50
-
     tasks = query.paginate(page=page, per_page=per_page, error_out=False)
-
     result = {
         'tasks': [
             {
@@ -53,22 +45,16 @@ def get_tasks():
             'has_prev': tasks.has_prev
         }
     }
-
     return jsonify(result), 200
-
 
 @api.route('/projects', methods=['GET'])
 @login_required
 def get_projects():
-
     page = request.args.get('page', 1, type=int)
     per_page = request.args.get('per_page', 10, type=int)
-
     if per_page > 50:
         per_page = 50
-
     projects = Project.query.paginate(page=page, per_page=per_page, error_out=False)
-
     result = {
         'projects': [
             {
@@ -85,21 +71,16 @@ def get_projects():
             'pages': projects.pages
         }
     }
-
     return jsonify(result), 200
-
 
 @api.route('/tasks/<int:task_id>', methods=['GET'])
 @login_required
 def get_task(task_id):
     task = Task.query.get(task_id)
-
     if not task:
         return jsonify({'error': 'Задача не найдена'}), 404
-
     if current_user.role == 'Worker' and task.worker_id != current_user.id:
         return jsonify({'error': 'Нет доступа'}), 403
-
     return jsonify({
         'id': task.id,
         'title': task.title,

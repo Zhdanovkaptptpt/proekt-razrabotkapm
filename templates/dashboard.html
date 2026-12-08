@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Дашборд — CRM{% endblock %}
+
+{% block content %}
+<h1 class="page-title">📋 Канбан-доска</h1>
+
+<div class="kanban">
+    <div class="kanban-column" id="col-Todo">
+        <div class="column-header header-todo">
+            <h2>📝 Todo</h2>
+            <span class="count" data-count="todo">0</span>
+        </div>
+        <div class="column-body" data-status="Todo">
+            {% for task in tasks %}
+                {% if task.status == 'Todo' %}
+                    <div class="task-card" draggable="true" data-id="{{ task.id }}">
+                        <h3>{{ task.title }}</h3>
+                        <p class="task-meta">Проект #{{ task.project_id }} • Исполнитель #{{ task.worker_id }}</p>
+                    </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="kanban-column" id="col-InProgress">
+        <div class="column-header header-progress">
+            <h2>⚙️ In Progress</h2>
+            <span class="count" data-count="progress">0</span>
+        </div>
+        <div class="column-body" data-status="In Progress">
+            {% for task in tasks %}
+                {% if task.status == 'In Progress' %}
+                    <div class="task-card" draggable="true" data-id="{{ task.id }}">
+                        <h3>{{ task.title }}</h3>
+                        <p class="task-meta">Проект #{{ task.project_id }} • Исполнитель #{{ task.worker_id }}</p>
+                    </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="kanban-column" id="col-Done">
+        <div class="column-header header-done">
+            <h2>✅ Done</h2>
+            <span class="count" data-count="done">0</span>
+        </div>
+        <div class="column-body" data-status="Done">
+            {% for task in tasks %}
+                {% if task.status == 'Done' %}
+                    <div class="task-card" draggable="true" data-id="{{ task.id }}">
+                        <h3>{{ task.title }}</h3>
+                        <p class="task-meta">Проект #{{ task.project_id }} • Исполнитель #{{ task.worker_id }}</p>
+                    </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/kanban.js') }}"></script>
+{% endblock %}
