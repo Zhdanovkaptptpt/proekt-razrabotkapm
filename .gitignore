@@ -1,11 +1,14 @@
+.venv/
 venv/
 __pycache__/
 *.pyc
 *.pyo
+*.log
 .env
 instance/
 *.db
 .DS_Store
-app.log
-notifications.log
-*.log
+.idea/
+build/
+dist/
+*.spec
