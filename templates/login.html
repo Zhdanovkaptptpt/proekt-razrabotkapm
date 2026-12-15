@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Вход{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card">
+        <h1>Вход в систему</h1>
+        <form method="POST" action="{{ url_for('auth.login') }}" class="auth-form">
+            <label>Логин
+                <input type="text" name="username" required placeholder="ivan_manager">
+            </label>
+            <label>Пароль
+                <input type="password" name="password" required placeholder="manager123">
+            </label>
+            <button type="submit" class="btn btn-primary">Войти</button>
+        </form>
+        <p class="auth-link">Нет аккаунта? <a href="{{ url_for('auth.register') }}">Регистрация</a></p>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Дашборд{% endblock %}
+
+{% block content %}
+<div class="dashboard-header">
+    <h1 class="page-title">📋 Канбан-доска</h1>
+    <button id="ai-btn" class="btn btn-ai">🤖 Совет от ИИ</button>
+</div>
+
+<div class="kanban">
+    <div class="kanban-column">
+        <div class="column-header header-todo">
+            <h2>📝 Todo</h2>
+            <span class="count" id="count-Todo">0</span>
+        </div>
+        <div class="column-body" data-status="Todo"></div>
+    </div>
+
+    <div class="kanban-column">
+        <div class="column-header header-progress">
+            <h2>⚙️ In Progress</h2>
+            <span class="count" id="count-InProgress">0</span>
+        </div>
+        <div class="column-body" data-status="In Progress"></div>
+    </div>
+
+    <div class="kanban-column">
+        <div class="column-header header-done">
+            <h2>✅ Done</h2>
+            <span class="count" id="count-Done">0</span>
+        </div>
+        <div class="column-body" data-status="Done"></div>
+    </div>
+</div>
+
+<div id="ai-modal" class="modal">
+    <div class="modal-content">
+        <span class="modal-close" id="modal-close">&times;</span>
+        <h2>🤖 Совет от ИИ</h2>
+        <div id="ai-response" class="ai-response">Загрузка...</div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/kanban.js') }}"></script>
+{% endblock %}
